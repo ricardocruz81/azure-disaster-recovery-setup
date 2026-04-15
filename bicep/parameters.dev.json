@@ -1,0 +1,29 @@
+{
+  "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentParameters.json#",
+  "contentVersion": "1.0.0.0",
+  "parameters": {
+    "environment": {
+      "value": "dev"
+    },
+    "primaryLocation": {
+      "value": "uksouth"
+    },
+    "secondaryLocation": {
+      "value": "ukwest"
+    },
+    "sqlAdminLogin": {
+      "value": "sqladmin"
+    },
+    "sqlAdminPassword": {
+      "reference": {
+        "keyVault": {
+          "id": "/subscriptions/YOUR_SUBSCRIPTION_ID/resourceGroups/rg-keyvault/providers/Microsoft.KeyVault/vaults/kv-your-vault"
+        },
+        "secretName": "sql-admin-password"
+      }
+    },
+    "alertEmail": {
+      "value": "oncall@yourdomain.com"
+    }
+  }
+}
